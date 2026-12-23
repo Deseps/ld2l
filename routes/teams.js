@@ -53,6 +53,9 @@ var team_info = new fl.Chain(
 		var isCaptain = teams.isCaptain(env.team, env.user);
 		var isAdmin = privs.hasPriv(env.user.privs, privs.MODIFY_SEASON);
 		var canEditName = isCaptain || isAdmin;
+		var unplayedMatches = _.filter(history || [], function(m) {
+			return (!m.dotaid || m.dotaid == 0) && (!m.result || m.result == 0);
+		});
 
 		env.$template('teams_about');
 		env.$output({
@@ -60,6 +63,7 @@ var team_info = new fl.Chain(
 			auction : env.season.type == seasons.TYPE_AUCTION,
 			season : env.team.season,
 			history : history,
+			unplayedMatches : unplayedMatches,
 			canEditName : canEditName,
 			canEditTeam : isAdmin,
 			scripts : ['name', 'menu', 'autocomplete', 'teams']

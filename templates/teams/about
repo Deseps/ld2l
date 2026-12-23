@@ -104,6 +104,27 @@
   </form>
 {/canEditTeam}
 
+{?canEditName}
+<h3>Captain Tools</h3>
+{?unplayedMatches}
+  <ul>
+  {#unplayedMatches}
+    <li>
+      Week {week}: {home.name} vs {away.name} &mdash;
+      <a href="/matches/{id}">Open Pre-Lobby</a>
+    </li>
+  {/unplayedMatches}
+  </ul>
+{:else}
+  <p>No unplayed matches right now.</p>
+{/unplayedMatches}
+<p>
+  <a href="/seasons/{season.id}/standins">Stand-Ins List</a>
+  {~n}|{~n}
+  <a href="/lobbies">Active Lobbies</a>
+</p>
+{/canEditName}
+
 <h3>Matches</h3>
 {?history}
   {>match_summary matches=history /}
